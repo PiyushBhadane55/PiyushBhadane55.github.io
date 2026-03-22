@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Piyush Bhadane | QA Engineer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0a0f1e;
+      --navy-mid: #111827;
+      --navy-light: #1e293b;
+      --blue: #3b82f6;
+      --blue-bright: #60a5fa;
+      --cyan: #06b6d4;
+      --white: #f8fafc;
+      --muted: #94a3b8;
+      --card-bg: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08);
+      --accent: #f59e0b;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ─── NAVBAR ─── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 18px 48px;
+      background: rgba(10, 15, 30, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--blue-bright), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 36px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: var(--blue) !important;
+      color: var(--white) !important;
+      padding: 8px 20px;
+      border-radius: 6px;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--blue-bright) !important; color: var(--white) !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 48px 80px;
+      text-align: center;
+    }
+
+    /* Glowing blobs */
+    .hero::before, .hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 600px; height: 600px;
+      background: var(--blue);
+      top: -100px; left: -150px;
+      animation: drift 8s ease-in-out infinite alternate;
+    }
+
+    .hero::after {
+      width: 500px; height: 500px;
+      background: var(--cyan);
+      bottom: -100px; right: -100px;
+      animation: drift 10s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0); }
+      to { transform: translate(40px, 30px); }
+    }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 780px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(59,130,246,0.3);
+      color: var(--blue-bright);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--cyan);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--blue-bright) 0%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      font-weight: 400;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 44px;
+    }
+
+    .hero-tags span {
+      background: rgba(6,182,212,0.08);
+      border: 1px solid rgba(6,182,212,0.2);
+      color: var(--cyan);
+      font-size: 0.8rem;
+      padding: 5px 14px;
+      border-radius: 100px;
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), #2563eb);
+      color: white;
+      box-shadow: 0 4px 24px rgba(59,130,246,0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(59,130,246,0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--card-bg);
+      border-color: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), #d97706);
+      color: #0a0f1e;
+      font-weight: 600;
+      box-shadow: 0 4px 20px rgba(245,158,11,0.25);
+    }
+
+    .btn-accent:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(245,158,11,0.4);
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      padding: 90px 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue-bright);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 48px;
+      line-height: 1.15;
+    }
+
+    /* Divider line */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0 48px;
+    }
+
+    /* ─── ABOUT ─── */
+    #about p {
+      font-size: 1.08rem;
+      color: rgba(248,250,252,0.75);
+      max-width: 680px;
+      line-height: 1.9;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .stat-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      transition: border-color 0.3s;
+    }
+
+    .stat-box:hover { border-color: rgba(59,130,246,0.4); }
+
+    .stat-box .num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--blue-bright);
+    }
+
+    .stat-box .label { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+
+    /* ─── SKILLS ─── */
+    #skills { background: transparent; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 14px;
+    }
+
+    .skill-tag {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--white);
+      text-align: center;
+      transition: all 0.25s;
+      cursor: default;
+    }
+
+    .skill-tag:hover {
+      background: rgba(59,130,246,0.1);
+      border-color: rgba(59,130,246,0.4);
+      color: var(--blue-bright);
+      transform: translateY(-3px);
+    }
+
+    .skill-tag.highlight {
+      border-color: rgba(6,182,212,0.3);
+      color: var(--cyan);
+    }
+
+    /* ─── EXPERIENCE ─── */
+    .timeline { display: flex; flex-direction: column; gap: 24px; }
+
+    .exp-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .exp-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--blue), var(--cyan));
+      border-radius: 3px 0 0 3px;
+    }
+
+    .exp-card:hover {
+      border-color: rgba(59,130,246,0.3);
+      transform: translateX(4px);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .exp-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .exp-period {
+      background: rgba(59,130,246,0.12);
+      color: var(--blue-bright);
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 100px;
+      border: 1px solid rgba(59,130,246,0.2);
+      white-space: nowrap;
+    }
+
+    .exp-company {
+      color: var(--cyan);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .exp-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .exp-card li {
+      font-size: 0.9rem;
+      color: rgba(248,250,252,0.7);
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .exp-card li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--blue-bright);
+      font-size: 1.1rem;
+    }
+
+    .sub-role {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 16px 0 8px;
+    }
+
+    /* ─── PROJECTS ─── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(59,130,246,0.05) 0%, transparent 60%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .project-card:hover::after { opacity: 1; }
+
+    .project-card:hover {
+      border-color: rgba(59,130,246,0.35);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    }
+
+    .project-icon {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+
+    .project-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      color: var(--blue-bright);
+      font-size: 0.82rem;
+      text-decoration: none;
+      font-weight: 500;
+      transition: gap 0.2s;
+    }
+
+    .project-link:hover { gap: 10px; }
+
+    /* ─── CERTIFICATIONS ─── */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .cert-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      transition: all 0.25s;
+    }
+
+    .cert-item:hover {
+      border-color: rgba(245,158,11,0.3);
+      transform: translateY(-2px);
+    }
+
+    .cert-dot {
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .cert-item span {
+      font-size: 0.9rem;
+      color: rgba(248,250,252,0.8);
+      line-height: 1.5;
+    }
+
+    /* ─── ENQUIRY / CONTACT ─── */
+    #enquiry {
+      padding: 90px 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .contact-icon {
+      width: 40px; height: 40px;
+      background: rgba(59,130,246,0.1);
+      border: 1px solid rgba(59,130,246,0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-detail .cd-text { font-size: 0.88rem; }
+    .contact-detail .cd-text a {
+      color: var(--blue-bright);
+      text-decoration: none;
+    }
+    .contact-detail .cd-text a:hover { text-decoration: underline; }
+    .contact-detail .cd-label { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .socials { display: flex; gap: 12px; margin-top: 28px; }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .social-btn:hover {
+      border-color: rgba(59,130,246,0.4);
+      background: rgba(59,130,246,0.08);
+      transform: translateY(-2px);
+    }
+
+    /* ─── ENQUIRY FORM ─── */
+    .enquiry-form-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+    }
+
+    .enquiry-form-box h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .enquiry-form-box .subtitle {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 32px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      padding: 12px 16px;
+      transition: border-color 0.25s, background 0.25s;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .form-group select option { background: #1e293b; }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue);
+      background: rgba(59,130,246,0.06);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+      line-height: 1.6;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(148,163,184,0.5);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .send-email-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue), #2563eb);
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 4px 20px rgba(59,130,246,0.3);
+    }
+
+    .send-email-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(59,130,246,0.45);
+    }
+
+    .success-banner {
+      display: none;
+      background: rgba(16,185,129,0.1);
+      border: 1px solid rgba(16,185,129,0.3);
+      color: #34d399;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 0.88rem;
+      margin-top: 16px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 768px) {
+      header { padding: 16px 24px; }
+      nav ul { display: none; }
+
+      section, #enquiry { padding: 60px 24px; }
+      .divider { margin: 0 24px; }
+
+      .hero { padding: 100px 24px 60px; }
+      .hero h1 { font-size: 2.4rem; }
+
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .enquiry-form-box { padding: 28px 20px; }
+      .skills-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+
+      footer { padding: 24px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <div class="logo">Piyush Bhadane</div>
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#enquiry" class="nav-cta">Enquire</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Available for opportunities</div>
+
+    <h1>QA Engineer &amp;<br><span>Software Tester</span></h1>
+
+    <p class="hero-sub">Fintech · API Testing · Cybersecurity · Automation</p>
+
+    <div class="hero-tags">
+      <span>Loan Origination Systems</span>
+      <span>Business Rules Engine</span>
+      <span>OWASP Top 10</span>
+      <span>CI/CD · Jenkins</span>
+    </div>
+
+    <div class="hero-links">
+      <a href="Piyush_Bhadane_Resume.pdf" download="Piyush_Bhadane_Resume.pdf" class="btn btn-accent">
+        ↓ Download Resume
+      </a>
+      <a href="#enquiry" class="btn btn-primary">Get in Touch</a>
+      <a href="https://github.com/PiyushBhadane55" target="_blank" class="btn btn-outline">GitHub ↗</a>
+      <a href="https://linkedin.com/in/piyush-bhadane-" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">Who I Am</p>
+  <h2>QA Engineer in Fintech &amp; Security</h2>
+
+  <p>
+    QA Engineer with hands-on experience testing BFSI fintech platforms including Loan Origination Systems (LOS)
+    and Business Rules Engines (BRE). Skilled in API testing, database validation, and integration testing across
+    financial systems. Experienced in cybersecurity testing using OWASP tools and vulnerability analysis. Currently
+    pursuing BE in Computer Engineering at SITRC, Nashik (SGPA: 7.71).
+  </p>
+
+  <div class="about-grid">
+    <div class="stat-box fade-in">
+      <div class="num">50+</div>
+      <div class="label">Test cases executed for LOS modules</div>
+    </div>
+    <div class="stat-box fade-in">
+      <div class="num">20+</div>
+      <div class="label">REST APIs validated using Postman</div>
+    </div>
+    <div class="stat-box fade-in">
+      <div class="num">3</div>
+      <div class="label">Major fintech systems integrated & tested</div>
+    </div>
+    <div class="stat-box fade-in">
+      <div class="num">5+</div>
+      <div class="label">Industry certifications earned in 2025</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">What I Know</p>
+  <h2>Technical Skills</h2>
+
+  <div class="skills-grid">
+    <div class="skill-tag highlight">Manual Testing</div>
+    <div class="skill-tag highlight">API Testing (Postman)</div>
+    <div class="skill-tag">Selenium WebDriver</div>
+    <div class="skill-tag">SQL / PostgreSQL</div>
+    <div class="skill-tag highlight">Jenkins CI/CD</div>
+    <div class="skill-tag">OWASP ZAP</div>
+    <div class="skill-tag">Burp Suite</div>
+    <div class="skill-tag">Nmap</div>
+    <div class="skill-tag">Python</div>
+    <div class="skill-tag">Linux</div>
+    <div class="skill-tag">Wireshark</div>
+    <div class="skill-tag">Autopsy / FTK Imager</div>
+    <div class="skill-tag highlight">Integration Testing</div>
+    <div class="skill-tag">Regression Testing</div>
+    <div class="skill-tag">Agile / Scrum</div>
+    <div class="skill-tag">Power BI</div>
+    <div class="skill-tag">Apache Tomcat</div>
+    <div class="skill-tag">HTML / JavaScript</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Where I've Worked</p>
+  <h2>Professional Experience</h2>
+
+  <div class="timeline">
+    <div class="exp-card fade-in">
+      <div class="exp-header">
+        <h3>Software QA Engineer Intern</h3>
+        <span class="exp-period">Jan 2026 – Present</span>
+      </div>
+      <div class="exp-company">Netwin Fintech, Nashik</div>
+
+      <div class="sub-role">LOS – Loan Origination System</div>
+      <ul>
+        <li>Executed 50+ test cases during Beta and Pre-UAT testing for LOS modules</li>
+        <li>Conducted functional testing for loan application workflows across web &amp; mobile in Agile sprint cycles</li>
+        <li>Validated 20+ REST APIs using Postman to ensure accurate loan processing transactions</li>
+        <li>Performed SQL database validation to verify loan application and approval data</li>
+        <li>Analyzed Apache Tomcat server logs during integration testing to debug API failures</li>
+        <li>Verified end-to-end loan workflows including eligibility evaluation, document verification, and approvals</li>
+      </ul>
+
+      <div class="sub-role">NIYAM – Business Rules Engine (BRE)</div>
+      <ul>
+        <li>Validated BRE decision logic for loan eligibility based on credit score, income &amp; applicant parameters</li>
+        <li>Tested rule configurations and conditional routing logic for correct policy evaluation</li>
+        <li>Designed validation scenarios for enterprise rule execution across multiple loan policies</li>
+      </ul>
+
+      <div class="sub-role">MFIN – Muthoot Finance Integration</div>
+      <ul>
+        <li>Conducted integration testing between LOS, NIYAM BRE, and MFIN loan processing services</li>
+        <li>Validated 10+ API transaction flows between financial systems for data consistency</li>
+        <li>Verified database records for loan disbursement and approval workflow synchronization</li>
+      </ul>
+    </div>
+
+    <div class="exp-card fade-in">
+      <div class="exp-header">
+        <h3>Cybersecurity Intern</h3>
+        <span class="exp-period">Jan 2025 – Feb 2025</span>
+      </div>
+      <div class="exp-company">Edunet Foundation – AICTE IBM SkillsBuild</div>
+      <ul>
+        <li>Performed vulnerability assessment using Nmap, OWASP ZAP, and Burp Suite</li>
+        <li>Identified security issues aligned with OWASP Top 10 categories</li>
+        <li>Documented findings in a comprehensive vulnerability assessment report</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">What I've Built</p>
+  <h2>Projects</h2>
+
+  <div class="projects-grid">
+    <div class="project-card fade-in">
+      <div class="project-icon">🔍</div>
+      <h3>Digital Forensics Investigation</h3>
+      <p>Conducted disk image forensic analysis and timeline reconstruction using Autopsy. Extracted digital evidence artifacts during a simulated cybercrime investigation.</p>
+      <a href="https://github.com/PiyushBhadane55/Digital-Forensics-Autopsy-Case-Analysis" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-icon">🖼️</div>
+      <h3>Image Steganography Tool</h3>
+      <p>Developed a Python GUI application using Tkinter and OpenCV for secure message embedding in images with encoding and decoding mechanisms.</p>
+      <a href="https://github.com/PiyushBhadane55/Steganography" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-icon">🔐</div>
+      <h3>Automated Password Attack Simulation</h3>
+      <p>Simulated brute-force attacks against SMB and SSH services in a controlled lab environment, demonstrating password vulnerability risks.</p>
+      <a href="https://github.com/PiyushBhadane55/AutomatedPasswordAttackSimulation" target="_blank" class="project-link">View on GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <p class="section-label">Credentials</p>
+  <h2>Certifications</h2>
+
+  <div class="certs-grid">
+    <div class="cert-item fade-in">
+      <div class="cert-dot"></div>
+      <span>Ethical Hacker — Cisco Networking Academy (2025)</span>
+    </div>
+    <div class="cert-item fade-in">
+      <div class="cert-dot"></div>
+      <span>Manual Testing — Cisco Networking Academy (2025)</span>
+    </div>
+    <div class="cert-item fade-in">
+      <div class="cert-dot"></div>
+      <span>Ethical Hacking &amp; Penetration Testing — Udemy (2025)</span>
+    </div>
+    <div class="cert-item fade-in">
+      <div class="cert-dot"></div>
+      <span>IBM SkillsBuild Cybersecurity Internship — AICTE (2025)</span>
+    </div>
+    <div class="cert-item fade-in">
+      <div class="cert-dot"></div>
+      <span>Deloitte Cybersecurity Virtual Job Simulation — Forage (2025)</span>
+    </div>
+    <div class="cert-item fade-in">
+      <div class="cert-dot"></div>
+      <span>TryHackMe — OSINT, Linux &amp; Web Exploitation Labs</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ENQUIRY -->
+<section id="enquiry">
+  <p class="section-label">Let's Connect</p>
+  <h2>Send an Enquiry</h2>
+
+  <div class="contact-wrapper">
+    <!-- LEFT: Info -->
+    <div class="contact-info">
+      <h3>Open to Opportunities</h3>
+      <p>Whether you have a job offer, internship opportunity, freelance project, or just want to connect — I'd love to hear from you. Fill in the form and I'll get back to you via email.</p>
+
+      <div class="contact-detail">
+        <div class="contact-icon">✉️</div>
+        <div class="cd-text">
+          <div class="cd-label">Email</div>
+          <a href="mailto:piyushb960@gmail.com">piyushb960@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div class="cd-text">
+          <div class="cd-label">Phone</div>
+          <a href="tel:+919511840613">+91 9511840613</a>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div class="cd-text">
+          <div class="cd-label">Location</div>
+          Nashik, Maharashtra, India
+        </div>
+      </div>
+
+      <div class="socials">
+        <a href="https://linkedin.com/in/piyush-bhadane" target="_blank" class="social-btn">in LinkedIn</a>
+        <a href="https://github.com/PiyushBhadane55" target="_blank" class="social-btn">⌥ GitHub</a>
+        <a href="https://dev.to/piyush-bhadane" target="_blank" class="social-btn">✍ Dev.to</a>
+      </div>
+
+      <div style="margin-top:28px;">
+        <a href="Piyush_Bhadane_Resume.pdf" download="Piyush_Bhadane_Resume.pdf" class="btn btn-accent" style="font-size:0.88rem; padding:11px 22px;">
+          ↓ Download Resume (PDF)
+        </a>
+      </div>
+    </div>
+
+    <!-- RIGHT: Form -->
+    <div class="enquiry-form-box">
+      <h3>Send a Message</h3>
+      <p class="subtitle">Opens your email client with your message pre-filled</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" placeholder="John">
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" placeholder="Doe">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Your Email</label>
+        <input type="email" id="email" placeholder="john@company.com">
+      </div>
+
+      <div class="form-group">
+        <label for="subject">Subject / Purpose</label>
+        <select id="subject">
+          <option value="">Select a topic...</option>
+          <option value="Job Opportunity – QA Engineer">Job Opportunity – QA Engineer</option>
+          <option value="Internship Enquiry">Internship Enquiry</option>
+          <option value="Freelance / Project Collaboration">Freelance / Project Collaboration</option>
+          <option value="Networking / General Enquiry">Networking / General Enquiry</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Hi Piyush, I came across your portfolio and would like to..."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button class="send-email-btn" onclick="sendEnquiry()">
+          ✉ Open Email Client
+        </button>
+        <a href="mailto:piyushb960@gmail.com" class="btn btn-outline" style="font-size:0.9rem;">Direct Email</a>
+      </div>
+
+      <div class="success-banner" id="successBanner">
+        ✓ Email client opened! Your message has been pre-filled.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Piyush Bhadane · QA Engineer · Nashik, India · Built with care</p>
+</footer>
+
+<script>
+  // ─── ENQUIRY FORM → MAILTO ───
+  function sendEnquiry() {
+    const fname = document.getElementById('fname').value.trim();
+    const lname = document.getElementById('lname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const subject = document.getElementById('subject').value;
+    const message = document.getElementById('message').value.trim();
+
+    const from = [fname, lname].filter(Boolean).join(' ') || 'Visitor';
+    const replyNote = email ? `\nReply to: ${email}` : '';
+    const finalSubject = subject || 'Enquiry from Portfolio';
+    const body = `Hi Piyush,\n\n${message || '(No message provided)'}\n\n— ${from}${replyNote}`;
+
+    const mailtoLink = `mailto:piyushb960@gmail.com?subject=${encodeURIComponent(finalSubject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailtoLink;
+
+    const banner = document.getElementById('successBanner');
+    banner.style.display = 'flex';
+    setTimeout(() => { banner.style.display = 'none'; }, 5000);
+  }
+
+  // ─── SCROLL FADE-IN ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
